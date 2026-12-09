@@ -28,3 +28,8 @@ pkgx pkgm install \
 if ! command -v rustup >/dev/null; then
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 fi
+
+# 5. Agent CLIs (not in pkgx)
+command -v agy >/dev/null || curl -fsSL https://antigravity.google/cli/install.sh | bash
+command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
+command -v codex >/dev/null || bun install -g @openai/codex
