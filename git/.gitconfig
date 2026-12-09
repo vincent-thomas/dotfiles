@@ -6,10 +6,9 @@
 
 [alias]
   st = status
-  l = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(r) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+  l = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
   d = diff --word-diff --word-diff-regex='\\w+|[^[:space:]]'
   b = !git checkout $(git branch | tr -d ' *' | fzf)
-
 
 [commit]
   gpgsign = true
@@ -25,8 +24,8 @@
   diffFilter = delta --color-only
 
 [delta]
-  navigate = true  # use n and N to move between diff sections
-  dark = true      # or light = true, or omit for auto-detection
+  navigate = true
+  dark = true
 
 [merge]
   conflictStyle = zdiff3
@@ -35,3 +34,6 @@
   email = vincent@v-thomas.com
   name = Vincent Thomas
   signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK2TanW6Iiz6qrI+BV8P3KGAfS+w/eKHBoOUiPyBFSal
+
+[include]
+  path = ~/.gitconfig.local

@@ -1,8 +1,11 @@
+export EDITOR="nvim"
+
 PS1='%F{183}%m%F{8} :: %F{14}%~%F{yellow} $ %f'
 
-source <(fzf --zsh)
+# fzf
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
 
-# ssh
+# ssh-agent
 _ensure_ssh_agent() {
   local agent_env="$HOME/.ssh/agent.env"
 
@@ -32,23 +35,21 @@ _ensure_ssh_agent() {
 
 _ensure_ssh_agent
 unset -f _ensure_ssh_agent
-# end
 
-# Edit command in editor command
+# Edit command line in $EDITOR
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^x^e' edit-command-line
-# end
-
-
 bindkey -s '^Xgc' 'git commit -m ""\C-b'
 
-# suffix aliases
+# Aliases
 alias -s md="bat"
-# end
-
 alias v="nvim"
 alias c="cargo"
 
+# Completions
 fpath+=("$HOME/.local/share/zsh/site-functions")
 autoload -Uz compinit && compinit
+
+# Machine-local overrides (not tracked in git)
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
